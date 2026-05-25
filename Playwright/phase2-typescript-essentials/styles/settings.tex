@@ -1,0 +1,60 @@
+% Project-level settings
+\setstretch{1.1}
+\setlist[itemize]{itemsep=0.3em,topsep=0.3em}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.3em}
+\setlength{\headheight}{14pt}
+
+\newcommand{\CourseName}{Playwright using TypeScript}
+\newcommand{\HandbookPhaseTitle}{Phase 2: TypeScript Essentials Handbook}
+\newcommand{\HandbookAuthor}{Shreyesh Pandey}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Phase 2: TypeScript Essentials Handbook}
+}
+
+\fancypagestyle{handbookstyle}{
+    \fancyhf{}
+    \fancyhead[L]{\CourseName}
+    \fancyhead[R]{\HandbookPhaseTitle}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\pagestyle{handbookstyle}
+
+\lstdefinelanguage{TypeScript}{
+    keywords={break,case,catch,class,const,continue,debugger,default,delete,do,else,enum,export,extends,false,finally,for,function,if,import,in,instanceof,interface,let,new,null,private,protected,public,readonly,return,super,switch,this,throw,true,try,type,typeof,var,void,while,with,yield,async,await,implements},
+    keywordstyle=\color{blue},
+    ndkeywords={Boolean,Number,String,Object,Array,Promise,console,window,document,unknown,never,any},
+    ndkeywordstyle=\color{blue},
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    commentstyle=\color{teal}\ttfamily,
+    stringstyle=\color{red}\ttfamily,
+    morestring=[b]',
+    morestring=[b]"
+}
+
+\lstdefinestyle{tsstyle}{
+    language=TypeScript,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{teal},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    tabsize=2
+}
+
+\lstset{style=tsstyle}

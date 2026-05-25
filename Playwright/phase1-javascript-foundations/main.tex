@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{styles/packages}
+\input{styles/settings}
+
+\title{\HandbookPhaseTitle}
+\author{\HandbookAuthor}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\LARGE \CourseName\par}
+\vspace{1.5cm}
+{\Huge \bfseries \HandbookPhaseTitle\par}
+\vspace{1.5cm}
+\vfill
+{\Large Author: \HandbookAuthor\par}
+\vspace{1cm}
+\end{titlepage}
+
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+
+\input{sections/introduction}
+\input{sections/handbook-usage}
+\input{sections/phase-overview}
+
+\input{chapters/session1-variables}
+\input{chapters/session2-functions}
+\input{chapters/session3-control-flow}
+\input{chapters/session4-arrays-objects-loops}
+\input{chapters/session5-async-javascript}
+
+\input{sections/phase-practice}
+\input{sections/phase-interview}
+\input{sections/mini-project}
+\input{sections/answer-key}
+\input{sections/cheatsheet}
+\input{sections/conclusion}
+
+\end{document}

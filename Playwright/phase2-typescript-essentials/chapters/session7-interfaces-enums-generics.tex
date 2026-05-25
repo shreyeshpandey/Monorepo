@@ -1,0 +1,121 @@
+\section{Session 7: Interfaces, Enums, and Generics}
+
+\subsection{Why This Topic Matters}
+As projects grow, we need standardized data contracts and reusable typed abstractions. Interfaces, enums, and generics provide this structure.
+
+\subsection{Real-World Automation Usage}
+\begin{itemize}
+    \item interface for API responses and page data
+    \item enum for environment or role constants
+    \item generic wrappers for reusable utilities
+\end{itemize}
+
+\subsection{Concept Explanation}
+\begin{itemize}
+    \item Interface: shape contract for objects
+    \item Enum: fixed set of named constants
+    \item Generic: reusable logic with type parameter
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Interface is a form template, enum is approved value list, and generic is reusable container that can carry different item types safely.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+interface User {
+  id: number;
+  name: string;
+  role: string;
+}
+
+enum Environment {
+  Dev = "dev",
+  Qa = "qa",
+  Prod = "prod"
+}
+
+function wrap<T>(data: T): { payload: T; ok: boolean } {
+  return { payload: data, ok: true };
+}
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item Interface enforces object fields.
+    \item Enum prevents random environment strings.
+    \item Generic keeps utility reusable while preserving exact type.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (stringly typed chaos):
+\begin{lstlisting}
+function getBaseUrl(env) {
+  if (env === "qa") return "...";
+  if (env === "production") return "...";
+}
+\end{lstlisting}
+
+After (enum-driven clarity):
+\begin{lstlisting}
+function getBaseUrl(env: Environment): string {
+  if (env === Environment.Qa) return "...";
+  if (env === Environment.Prod) return "...";
+  return "...";
+}
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item using interface but still passing untyped objects
+    \item confusing enum keys and enum values
+    \item writing generics without meaningful constraints
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+interface ApiResponse<T> {
+  status: number;
+  data: T;
+}
+
+function expectOk<T>(response: ApiResponse<T>): boolean {
+  return response.status === 200;
+}
+\end{lstlisting}
+This pattern improves typed API + UI integration utilities.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item create interface per stable data contract
+    \item use enums for finite known states
+    \item keep generic APIs simple and readable
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item Create interface for login credentials.
+    \item Define enum for browser type options.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+    \item Build generic function that returns first item of typed array.
+    \item Validate response object using interface contract.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+    \item Design reusable API response generic with error metadata.
+    \item Refactor environment configuration from strings to enum.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item Interface vs type: when would you choose each?
+    \item Why are enums useful in automation configuration?
+    \item How do generics improve framework utility libraries?
+\end{enumerate}
+
+\subsection{Quick Recap}
+These features create scalable contracts, reduce magic strings, and improve long-term framework maintainability.

@@ -1,0 +1,114 @@
+\section{Session 4: Arrays, Objects, and Loops}
+
+\subsection{Why This Topic Matters}
+Automation deals with collections of test data and structured responses. Arrays, objects, and loops are the core tools for processing these efficiently.
+
+\subsection{Real-World Automation Usage}
+\begin{itemize}
+        \item iterate over multiple test users
+        \item parse API JSON objects
+        \item execute repetitive validation steps
+\end{itemize}
+
+\subsection{Concept Explanation}
+\begin{itemize}
+        \item Array: ordered list of values
+        \item Object: key-value data structure
+        \item Loops: repeat operations over collections
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Array is a queue of students. Object is a student profile form. Loop is the attendance process that checks each student one by one.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+const users = [
+    { id: 1, name: "Asha", active: true },
+    { id: 2, name: "Rohan", active: false }
+];
+
+for (const user of users) {
+    if (user.active) {
+        console.log(user.name);
+    }
+}
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+        \item Create array with object entries.
+        \item Loop through each object using \texttt{for...of}.
+        \item Apply condition on object property.
+        \item Print only active user names.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (manual repetition):
+\begin{lstlisting}
+console.log(users[0].name);
+console.log(users[1].name);
+console.log(users[2].name);
+\end{lstlisting}
+
+After (loop-driven):
+\begin{lstlisting}
+for (const user of users) {
+    console.log(user.name);
+}
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+        \item Off-by-one loop boundaries.
+        \item Accessing missing object keys without checks.
+        \item Mutating source arrays unintentionally.
+        \item Using wrong loop type for data structure.
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+const testUsers = ["admin", "manager", "viewer"];
+
+for (const role of testUsers) {
+    await loginAs(role);
+    await verifyDashboard(role);
+}
+\end{lstlisting}
+This pattern powers data-driven automation.
+
+\subsection{Best Practices}
+\begin{itemize}
+        \item Keep object schema consistent.
+        \item Validate key existence before usage.
+        \item Prefer readable loops over clever one-liners for beginners.
+        \item Use array helpers when readability improves.
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+        \item Create array of five browser names and print all.
+        \item Create object \texttt{student} with name, batch, and score.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+        \item Filter active users from array of user objects.
+        \item Count failed tests from result object array.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+        \item Build grouped summary by status from execution result list.
+        \item Find and fix a loop boundary bug in a provided snippet.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+        \item Why are arrays and objects central to test data modeling?
+        \item When do you use \texttt{for...of} vs \texttt{forEach}?
+        \item How do loop mistakes impact automation reliability?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Arrays, objects, and loops transform static tests into scalable, data-driven automation workflows.

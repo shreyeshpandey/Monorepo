@@ -1,0 +1,117 @@
+\section{Session 2: Functions}
+
+\subsection{Why This Topic Matters}
+Functions are the first step toward reusable automation code. Without functions, scripts become repetitive and fragile.
+
+\subsection{Real-World Automation Usage}
+Common function-based patterns in Playwright suites:
+\begin{itemize}
+    \item reusable login helper
+    \item common navigation steps
+    \item validation utilities for API responses
+\end{itemize}
+
+\subsection{Concept Explanation}
+Function is a reusable code block that may accept inputs and return outputs.
+\begin{itemize}
+    \item declaration: hoisted and readable
+    \item expression: stored in variable
+    \item arrow function: concise and modern
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Function is like a coffee machine button. Give input (milk/sugar choice), machine performs steps, returns final coffee.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+function getFullName(first, last) {
+  return `${first} ${last}`;
+}
+
+const toUpper = (value) => value.toUpperCase();
+
+const fullName = getFullName("Asha", "Sharma");
+console.log(toUpper(fullName));
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item Function accepts parameters \texttt{first} and \texttt{last}.
+    \item It combines both values and returns one string.
+    \item Arrow function transforms input into uppercase.
+    \item Final output is reusable across test flows.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (repeated code):
+\begin{lstlisting}
+console.log("Login successful for " + user1);
+console.log("Login successful for " + user2);
+console.log("Login successful for " + user3);
+\end{lstlisting}
+
+After (function reuse):
+\begin{lstlisting}
+function logLoginSuccess(user) {
+  console.log(`Login successful for ${user}`);
+}
+
+logLoginSuccess(user1);
+logLoginSuccess(user2);
+logLoginSuccess(user3);
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item Forgetting \texttt{return} and getting \texttt{undefined}.
+    \item Mixing side effects and return logic carelessly.
+    \item Passing wrong argument types.
+    \item Creating very large functions that are hard to test.
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+async function login(page, username, password) {
+  await page.getByLabel("Username").fill(username);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+}
+\end{lstlisting}
+Reusable functions reduce duplication and improve suite maintainability.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item Keep function names action-oriented.
+    \item Prefer small single-purpose functions.
+    \item Validate input assumptions where needed.
+    \item Avoid deeply nested logic in one function.
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item Write function to calculate square of a number.
+    \item Create function that prints welcome message for a user.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+    \item Convert a function declaration into arrow function.
+    \item Build function to validate if string is empty or not.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+    \item Build reusable function chain: sanitize input, transform, then validate.
+    \item Write async utility function for common Playwright click-and-wait flow.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item What is difference between function declaration and expression?
+    \item Why is function reuse critical in automation framework design?
+    \item How do you decide function boundaries in test code?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Functions convert scripts from copy-paste code into modular engineering building blocks.

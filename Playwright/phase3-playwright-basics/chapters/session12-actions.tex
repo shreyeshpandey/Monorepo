@@ -1,0 +1,76 @@
+\section{Session 12: Actions (click, fill, keyboard, mouse)}
+
+\subsection{Why This Topic Matters}
+Automation is behavior simulation. Actions are the core interaction layer between test logic and UI.
+
+\subsection{Real-World Automation Usage}
+Actions are used for login flows, form submissions, drag-drop scenarios, and keyboard-driven shortcuts.
+
+\subsection{Concept Explanation}
+Playwright actions include click, fill, type, key press, hover, drag, and mouse operations with auto-waiting behavior.
+
+\subsection{Real-Life Analogy}
+Actions are like a trained user assistant that interacts exactly as expected, step by step.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+await page.getByLabel('Email').fill('user@mail.com');
+await page.getByLabel('Password').fill('Password@123');
+await page.getByRole('button', { name: 'Login' }).click();
+await page.keyboard.press('Escape');
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item locate input elements and fill deterministic values
+    \item trigger submit action using stable button locator
+    \item use keyboard interaction when workflow requires it
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: hard waits before each action.
+After: direct actions plus meaningful state assertions.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item using force click unnecessarily
+    \item typing into hidden/disabled field assumptions
+    \item ignoring post-action verification
+\end{itemize}
+
+\subsection{Automation Connection}
+Stable action sequencing enables robust user-journey and regression coverage.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item assert critical state after key actions
+    \item avoid fixed timeout-driven action flow
+    \item keep action methods reusable in page objects
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item fill two fields and click submit
+    \item use keyboard Enter to trigger form action
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item automate dropdown selection and verify chosen value
+    \item perform hover and validate tooltip visibility
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item design end-to-end action flow with five user interactions
+    \item debug one failing click caused by overlay and fix root cause
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item why is force click risky?
+    \item how do you validate action success reliably?
+    \item which action patterns often create flaky tests?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Action mastery means building realistic, deterministic user flows that remain stable over time.

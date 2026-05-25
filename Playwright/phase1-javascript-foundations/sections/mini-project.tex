@@ -1,0 +1,51 @@
+\section{Mini Project}
+
+\subsection{Project Title}
+\textbf{Test Data Quality Analyzer (JavaScript)}
+
+\subsection{Scenario}
+You are given an array of user records used for test execution. Build a script that validates records and creates a quality report.
+
+\subsection{Input Sample}
+\begin{lstlisting}
+const users = [
+  { id: 1, name: "Riya", email: "riya@mail.com", active: true },
+  { id: 2, name: "", email: "bad-email", active: true },
+  { id: 3, name: "Aman", email: "aman@mail.com", active: false }
+];
+\end{lstlisting}
+
+\subsection{Requirements}
+\begin{enumerate}
+	\item Use variables, functions, control flow, arrays, objects, and loops.
+	\item Validate each user for:
+	\begin{itemize}
+		\item non-empty name
+		\item basic email format check
+		\item active status
+	\end{itemize}
+	\item Generate output object with:
+	\begin{itemize}
+		\item total records
+		\item valid records
+		\item invalid records
+		\item list of invalid user IDs
+	\end{itemize}
+	\item Add one async function that simulates saving report after 500ms.
+\end{enumerate}
+
+\subsection{Expected Deliverables}
+\begin{itemize}
+	\item Clean, readable JavaScript file
+	\item Function-level decomposition (no monolithic script)
+	\item Console output of final report
+	\item Basic error handling in async save function
+\end{itemize}
+
+\subsection{Evaluation Rubric}
+\begin{itemize}
+	\item Correctness: 40\%
+	\item Code readability: 20\%
+	\item Debuggability and logs: 20\%
+	\item Async handling quality: 20\%
+\end{itemize}

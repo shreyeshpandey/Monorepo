@@ -1,0 +1,112 @@
+\section{Session 8: Classes and OOP (Constructor, this, private)}
+
+\subsection{Why This Topic Matters}
+Framework-level automation requires structure. Classes and OOP principles help organize reusable components like page objects, service wrappers, and test utilities.
+
+\subsection{Real-World Automation Usage}
+\begin{itemize}
+    \item page object classes for each feature page
+    \item base class for shared browser actions
+    \item service classes for API helper logic
+\end{itemize}
+
+\subsection{Concept Explanation}
+\begin{itemize}
+    \item constructor initializes object state
+    \item \texttt{this} refers to current instance
+    \item access modifiers control visibility (public/private/protected)
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Class is a blueprint of a machine. Constructor sets initial settings, private parts stay internal, and public buttons are exposed to users.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+class LoginPage {
+  private url: string;
+
+  constructor(url: string) {
+    this.url = url;
+  }
+
+  public getUrl(): string {
+    return this.url;
+  }
+}
+
+const loginPage = new LoginPage("https://app.example.com/login");
+console.log(loginPage.getUrl());
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item Class defines shape and behavior.
+    \item Constructor injects required dependency.
+    \item Private field protects internal state.
+    \item Public method provides controlled access.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (flat utility sprawl):
+\begin{lstlisting}
+let baseUrl = "...";
+function gotoLogin(page) { /* ... */ }
+function fillUser(page, user) { /* ... */ }
+function submit(page) { /* ... */ }
+\end{lstlisting}
+
+After (class-based page object):
+\begin{lstlisting}
+class LoginPage {
+  constructor(private page: any) {}
+
+  async goto() { /* ... */ }
+  async login(user: string, pass: string) { /* ... */ }
+}
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item forgetting \texttt{this} inside methods
+    \item exposing everything as public
+    \item creating god-classes with too many responsibilities
+\end{itemize}
+
+\subsection{Automation Connection}
+Well-designed classes are the base of Page Object Model and fixture-driven frameworks in Playwright.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item one class, one responsibility
+    \item hide internals with access modifiers
+    \item prefer composition over deep inheritance
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item Create class \texttt{User} with constructor and two fields.
+    \item Add method that returns formatted display name.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+    \item Build class \texttt{ApiClient} with private token and public request method.
+    \item Create base page class and one derived page class.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+    \item Design mini POM with login page + dashboard page + shared base behavior.
+    \item Refactor procedural script into class-based architecture.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item Why are classes useful in test framework architecture?
+    \item What is the role of private fields in stability and maintainability?
+    \item When should inheritance be avoided in automation code?
+\end{enumerate}
+
+\subsection{Quick Recap}
+OOP in TypeScript gives you the architecture mindset required for enterprise-grade automation frameworks.

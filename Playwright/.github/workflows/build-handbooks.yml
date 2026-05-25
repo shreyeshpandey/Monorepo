@@ -1,0 +1,77 @@
+name: Build Handbooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MiKTeX
+        shell: powershell
+        run: |
+          choco install miktex --yes --no-progress
+
+      - name: Resolve LuaLaTeX path
+        shell: powershell
+        run: |
+          $candidates = @(
+            "$env:ProgramFiles\MiKTeX\miktex\bin\x64\lualatex.exe",
+            "$env:ProgramFiles\MiKTeX\miktex\bin\lualatex.exe",
+            "$env:LOCALAPPDATA\Programs\MiKTeX\miktex\bin\x64\lualatex.exe"
+          )
+
+          $found = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $found) {
+            $roots = @("$env:ProgramFiles", "$env:LOCALAPPDATA\Programs")
+            $search = Get-ChildItem -Path $roots -Filter lualatex.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($search) {
+              $found = $search.FullName
+            }
+          }
+
+          if (-not $found) {
+            throw "lualatex.exe not found after MiKTeX install."
+          }
+
+          $bin = Split-Path $found -Parent
+          Write-Host "Using lualatex at: $found"
+          Add-Content -Path $env:GITHUB_PATH -Value $bin
+          Add-Content -Path $env:GITHUB_ENV -Value "MIKTEX_BIN=$bin"
+
+      - name: Verify LuaLaTeX
+        shell: powershell
+        run: |
+          $cmd = Get-Command lualatex -ErrorAction Stop
+          Write-Host "Resolved command: $($cmd.Source)"
+          lualatex --version
+
+      - name: Build all handbooks
+        shell: powershell
+        run: |
+          .\Build-Handbooks.ps1
+
+      - name: Upload per-phase output PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-output-pdfs
+          path: |
+            phase1-javascript-foundations/output/phase1-handbook.pdf
+            phase2-typescript-essentials/output/phase2-handbook.pdf
+            phase3-playwright-basics/output/phase3-handbook.pdf
+          if-no-files-found: error
+
+      - name: Upload handbook vault PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: handbook-vault-pdfs
+          path: handbook-vault/*.pdf
+          if-no-files-found: error

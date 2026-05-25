@@ -1,0 +1,28 @@
+.container {
+  margin-top: 16px;
+}
+
+.pageTitleCard {
+  background: linear-gradient(to right, #e3f2fd, #bbdefb);
+  // padding: 10px;
+}
+
+.infoCard {
+  transition: box-shadow 0.2s ease;
+  height: 250px;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+.pageMenu {
+  padding: 10px;
+}
+.pageTitleIcon {
+  background-color: rgb(245 244 244);
+  padding: 10px;
+  width: 48px;
+  svg {
+    color: #034077;
+  }
+}

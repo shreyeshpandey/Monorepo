@@ -1,0 +1,24 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  flex-grow: 1;
+  margin-left: 16px;
+}
+
+.filterBox {
+  width: 200px;
+
+  @media (max-width: 600px) {
+    width: 120px;
+  }
+}

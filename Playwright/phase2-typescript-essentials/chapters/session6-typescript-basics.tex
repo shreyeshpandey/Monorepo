@@ -1,0 +1,113 @@
+\section{Session 6: TypeScript Basics (Types, JS vs TS)}
+
+\subsection{Why This Topic Matters}
+JavaScript runs fast but allows type mistakes that appear at runtime. TypeScript catches many of those mistakes before execution, which is critical for stable automation suites.
+
+\subsection{Real-World Automation Usage}
+In test projects, TypeScript helps with:
+\begin{itemize}
+    \item catching wrong argument types in helper methods
+    \item safer API response handling
+    \item cleaner IDE hints for faster debugging
+\end{itemize}
+
+\subsection{Concept Explanation}
+TypeScript is JavaScript plus static typing.
+\begin{itemize}
+    \item explicit types: \texttt{string}, \texttt{number}, \texttt{boolean}
+    \item inferred types from assigned values
+    \item compile-time checks before runtime
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Think of boarding pass validation. JavaScript lets many passengers through and checks later. TypeScript checks ticket type at gate entry itself.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+let testName: string = "Login Test";
+let retryCount: number = 2;
+let isSmoke: boolean = true;
+
+function total(a: number, b: number): number {
+  return a + b;
+}
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item Variables have explicit type contracts.
+    \item Function parameters and return type are enforced.
+    \item Wrong type assignment fails at compile time.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (JavaScript risk):
+\begin{lstlisting}
+function multiply(a, b) {
+  return a * b;
+}
+
+multiply("2", 10);
+\end{lstlisting}
+
+After (TypeScript safety):
+\begin{lstlisting}
+function multiply(a: number, b: number): number {
+  return a * b;
+}
+
+multiply(2, 10);
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item Overusing \texttt{any} and losing type safety.
+    \item Ignoring compiler errors and forcing code.
+    \item Assuming inference always gives intended type.
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+type LoginResult = { ok: boolean; token: string };
+
+function validateLogin(result: LoginResult): boolean {
+  return result.ok && result.token.length > 0;
+}
+\end{lstlisting}
+Type contracts reduce flaky utility behavior.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item start strict and stay strict
+    \item avoid \texttt{any} unless temporary migration need
+    \item annotate public utility APIs clearly
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item Declare typed variables for browser, timeout, and headless flag.
+    \item Write typed function to return test title length.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+    \item Fix type errors in given JavaScript utility.
+    \item Compare JavaScript vs TypeScript behavior for wrong argument types.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+    \item Convert one real helper file from JS-style to strict TS-style.
+    \item Replace all implicit \texttt{any} with meaningful types.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item Why does TypeScript reduce automation maintenance cost?
+    \item What is type inference and when can it mislead?
+    \item Why is \texttt{any} considered dangerous in framework code?
+\end{enumerate}
+
+\subsection{Quick Recap}
+TypeScript basics move errors from runtime to compile time, making automation code safer and easier to scale.

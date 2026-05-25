@@ -1,0 +1,62 @@
+name: TestMagic CI Trigger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trigger-testmagic:
+    name: Trigger TestMagic Execution
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Trigger Message
+        run: echo "Initializing TestMagic CI Hook..."
+
+      - name: Install Dependencies
+        run: sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Trigger TestMagic & Capture Response
+        id: trigger
+        run: |
+          echo "Calling TestMagic API..."
+          # Capture the stream, extract the 'end' event JSON, and store it
+          RAW_RESPONSE=$(curl -s -X POST https://YOUR_NGROK_OR_DEPLOYED_URL.com/api/run-tests \
+            -H "Content-Type: application/json" \
+            -d '{"query": "Test quiz flow"}')
+          
+          # Extract the final 'end' type event data
+          CLEAN_JSON=$(echo "$RAW_RESPONSE" | grep "data: " | grep '"type":"end"' | tail -n 1 | sed 's/data: //')
+          
+          echo "RESPONSE_DATA=$CLEAN_JSON" >> $GITHUB_ENV
+          echo "Raw extraction complete."
+
+      - name: Show Test Summary
+        if: env.RESPONSE_DATA != ''
+        run: |
+          echo "----------------------------------------"
+          echo "🏁 TESTMAGIC EXECUTION SUMMARY"
+          echo "----------------------------------------"
+          echo "$RESPONSE_DATA" | jq '.summary'
+
+      - name: Show Test Results
+        if: env.RESPONSE_DATA != ''
+        run: |
+          echo "----------------------------------------"
+          echo "📋 INDIVIDUAL TEST OUTCOMES"
+          echo "----------------------------------------"
+          echo "$RESPONSE_DATA" | jq -r '.results[] | "\(.name): \(.status | uppercase)"'
+
+      - name: Validate Test Results
+        if: env.RESPONSE_DATA != ''
+        run: |
+          FAILED_COUNT=$(echo "$RESPONSE_DATA" | jq '.summary.failed')
+          echo "Failed tests: $FAILED_COUNT"
+
+          if [ "$FAILED_COUNT" -gt 0 ]; then
+            echo "❌ Tests failed. Failing pipeline."
+            exit 1
+          else
+            echo "✅ All tests passed."
+          fi

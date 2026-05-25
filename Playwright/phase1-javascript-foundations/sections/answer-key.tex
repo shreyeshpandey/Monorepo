@@ -1,0 +1,97 @@
+\section{Answer Key}
+
+This section contains concise guidance. Encourage students to compare approach quality, not just final output.
+
+\subsection{Session 1 Practice Answers (Guidance)}
+\begin{enumerate}
+	\item Correct declarations should match intended mutability and type.
+	\item Use strict equality \texttt{===} for validation scenarios.
+	\item Reassignment is valid for \texttt{let}, invalid for \texttt{const}.
+	\item Type mismatch bugs often appear as string-number comparison issues.
+\end{enumerate}
+
+\subsection{Session 2 Practice Answers (Guidance)}
+\begin{enumerate}
+	\item Functions should return predictable output for given input.
+	\item Arrow function conversion must preserve behavior.
+	\item Missing \texttt{return} is a common root cause of undefined outputs.
+	\item Reusable helper functions should encapsulate one meaningful action.
+\end{enumerate}
+
+\subsection{Session 3 Practice Answers (Guidance)}
+\begin{enumerate}
+	\item Conditions should be explicit, testable, and ordered by priority.
+	\item Use fallback \texttt{else} for unexpected runtime states.
+	\item Guard-clause style can reduce nesting and improve readability.
+	\item Avoid assignment inside conditions unless intentional and clear.
+\end{enumerate}
+
+\subsection{Session 4 Practice Answers (Guidance)}
+\begin{enumerate}
+	\item Arrays are best iterated with readable loop constructs.
+	\item Object key access should be validated before use.
+	\item Loop boundary should cover all required elements safely.
+	\item Data summaries should be generated with clear accumulator logic.
+\end{enumerate}
+
+\subsection{Session 5 Practice Answers (Guidance)}
+\begin{enumerate}
+		\item Async function example:
+\begin{lstlisting}
+async function getProduct() {
+	return new Promise((resolve) => {
+		setTimeout(() => resolve({ id: 10, name: "Keyboard" }), 1000);
+	});
+}
+\end{lstlisting}
+		\item Calling async function without \texttt{await} returns a Promise immediately.
+		\item \texttt{.then()} to async/await conversion should keep same error path using \texttt{try/catch}.
+		\item Fallback pattern: catch error and return default object/array.
+		\item Sequential dependency: each \texttt{await} result feeds next function argument.
+\end{enumerate}
+
+\subsection{Phase Practice Answers (Concise)}
+\textbf{Basic}
+\begin{enumerate}
+		\item Use \texttt{const} when value is not reassigned, else \texttt{let}.
+		\item Sum function: \texttt{return a + b;}.
+		\item Condition: \texttt{marks >= 40 ? "Pass" : "Fail"}.
+		\item Loop via \texttt{for...of} over browser array.
+		\item Object should include required keys and readable value types.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+		\item Even filter: \texttt{arr.filter(n => n \% 2 === 0)}.
+		\item Status counter: initialize object and increment per record.
+		\item Price filter: return products where \texttt{price > 500}.
+		\item Destructure: \texttt{const \{ username, email \} = response;}.
+		\item Async refactor: avoid deep chain nesting; include one catch path.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+		\item Retry utility uses loop with max attempts and throws after last failure.
+		\item Pass percentage formula: \texttt{(passed / total) * 100}.
+		\item Login flow should propagate errors and log step labels.
+		\item Boundary fix: ensure loop condition covers full array length safely.
+		\item Playwright pseudo-flow must preserve sequence with \texttt{await}.
+\end{enumerate}
+
+\subsection{Phase Interview Hints}
+\begin{itemize}
+		\item Prefer examples tied to test automation, not generic toy examples.
+		\item Explain tradeoffs: readability, maintainability, and stability.
+		\item Mention flaky test prevention whenever discussing async or waits.
+\end{itemize}
+
+\subsection{Mini Project Reference Output}
+Expected report shape:
+\begin{lstlisting}
+{
+	total: 3,
+	valid: 2,
+	invalid: 1,
+	invalidIds: [2]
+}
+\end{lstlisting}

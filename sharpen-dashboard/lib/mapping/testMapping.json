@@ -1,0 +1,6 @@
+{
+  "TC-1": "api-mocking.spec.ts",
+  "TC-2": "boxed-step.spec.ts",
+  "TC-3": "boxed-step-pom.spec.ts",
+  "TC-4": "clock.spec.ts"
+}

@@ -1,0 +1,124 @@
+\section{Session 3: Control Flow (if/else)}
+
+\subsection{Why This Topic Matters}
+Automation is decision-driven. Every meaningful test includes condition checks and branching.
+
+\subsection{Real-World Automation Usage}
+Control flow is used for:
+\begin{itemize}
+        \item handling different user roles
+        \item fallback logic after failed API response
+        \item environment-specific behavior (staging vs production)
+\end{itemize}
+
+\subsection{Concept Explanation}
+\begin{itemize}
+        \item \texttt{if}: run block when condition is true
+        \item \texttt{else if}: check next condition
+        \item \texttt{else}: default path
+\end{itemize}
+Boolean expressions are the backbone of safe branching.
+
+\subsection{Real-Life Analogy}
+Think of traffic signal logic:
+\begin{itemize}
+        \item if green: go
+        \item else if yellow: slow down
+        \item else: stop
+\end{itemize}
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+const statusCode = 403;
+
+if (statusCode === 200) {
+    console.log("Success");
+} else if (statusCode === 401) {
+    console.log("Unauthorized");
+} else {
+    console.log("Unexpected response");
+}
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+        \item First condition checks success path.
+        \item Second condition handles known auth failure.
+        \item Else block captures all remaining states.
+        \item Execution stops after first true condition.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (hard to read nested checks):
+\begin{lstlisting}
+if (isAdmin) {
+    if (isActive) {
+        if (hasAccess) {
+            console.log("Allow");
+        }
+    }
+}
+\end{lstlisting}
+
+After (clear guard-style checks):
+\begin{lstlisting}
+if (!isAdmin) return;
+if (!isActive) return;
+if (!hasAccess) return;
+console.log("Allow");
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+        \item Using assignment \texttt{=} instead of comparison.
+        \item Incorrect condition order leading to unreachable branches.
+        \item Over-nesting and unreadable decision trees.
+        \item Not handling default case.
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+if (process.env.ENV === "prod") {
+    await page.goto(prodUrl);
+} else {
+    await page.goto(stagingUrl);
+}
+\end{lstlisting}
+Control flow keeps tests adaptable across environments and scenarios.
+
+\subsection{Best Practices}
+\begin{itemize}
+        \item Keep conditions explicit and readable.
+        \item Use guard clauses to reduce nesting.
+        \item Log branch decisions when debugging failures.
+        \item Cover unexpected states with fallback handling.
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+        \item Print \texttt{Eligible} if age is 18 or above, else \texttt{Not Eligible}.
+        \item Check if number is positive, negative, or zero.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+        \item Write role-based access logic for Admin, Tester, and Viewer.
+        \item Handle API response code branches for 200, 401, and others.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+        \item Refactor nested condition block into guard clause style.
+        \item Build environment switch logic for base URLs with fallback safety.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+        \item What is the difference between nested condition and guard clause style?
+        \item How can poor control flow design cause flaky tests?
+        \item Why should default branch handling never be skipped?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Control flow turns static scripts into smart decision-making automation flows.

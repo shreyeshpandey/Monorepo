@@ -1,0 +1,78 @@
+\section{Session 9: Playwright Setup and First Test}
+
+\subsection{Why This Topic Matters}
+Good setup is the foundation of reliable automation. If project setup is wrong, every test will be unstable.
+
+\subsection{Real-World Automation Usage}
+Teams use standardized setup for repeatable CI runs, dependency consistency, and predictable test behavior.
+
+\subsection{Concept Explanation}
+Playwright setup includes project initialization, browser installation, config basics, and first test run.
+
+\subsection{Real-Life Analogy}
+Setup is like calibrating a lab machine before experiments. Without calibration, results are unreliable.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+import { test, expect } from '@playwright/test';
+
+test('first test', async ({ page }) => {
+  await page.goto('https://example.com');
+  await expect(page).toHaveTitle(/Example/);
+});
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item import \texttt{test} and \texttt{expect}
+    \item open page using \texttt{goto}
+    \item verify expected title using assertion
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: manual browser checks by hand.
+After: repeatable scripted checks executable in one command.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item running tests before browser install
+    \item wrong test file naming pattern
+    \item expecting setup to work without config validation
+\end{itemize}
+
+\subsection{Automation Connection}
+Standard setup enables integration with reporting, retries, parallelism, and CI pipelines later.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item commit stable config early
+    \item keep first test minimal and deterministic
+    \item validate environment before adding complexity
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item create one first test and run it locally
+    \item verify one page title assertion
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item add test script command in package manager config
+    \item run tests in headed mode and observe behavior
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item create two smoke tests with clear names and tags
+    \item produce one HTML report and inspect failed step details
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item what setup mistakes commonly break automation onboarding?
+    \item why should first test be minimal?
+    \item what makes setup CI-friendly?
+\end{enumerate}
+
+\subsection{Quick Recap}
+A clean setup plus one stable first test is the launchpad for all Playwright learning.

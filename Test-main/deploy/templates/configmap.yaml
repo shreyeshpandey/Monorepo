@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "fullname" . }}-configjs
+  labels:
+    {{- include "labels" . | nindent 4 }}
+data:
+  config.js: |-
+{{ .Files.Get "config.js" | indent 4}}

@@ -1,0 +1,39 @@
+.pageTitleCard{
+    height: 100vh;
+    
+        .pageTitle{
+
+        background-color: #e5e5e5;
+    .pageHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .title {
+            display: flex;
+            gap: 20px;
+
+            svg {
+                color: rgb(255, 0, 140);
+            }
+        }
+    }
+}
+}
+
+.pageContent {
+    height: calc(100vh - 56px);
+    padding: 0 !important;
+.querySection {
+    border-right: 1px solid #e5e5e5;
+    height: 100%;
+    padding: 10px;
+    position: relative;
+    .formControl {
+        margin-bottom: 10px;
+    }
+}
+
+.testCaseSection {
+    height: 100%;
+}
+}

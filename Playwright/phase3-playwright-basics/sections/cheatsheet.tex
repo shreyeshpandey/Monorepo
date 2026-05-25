@@ -1,0 +1,37 @@
+\section{Cheat Sheet}
+
+\subsection{Starter Test}
+\begin{lstlisting}
+import { test, expect } from '@playwright/test';
+
+test('basic page check', async ({ page }) => {
+  await page.goto('https://example.com');
+  await expect(page).toHaveTitle(/Example/);
+});
+\end{lstlisting}
+
+\subsection{Locator Essentials}
+\begin{lstlisting}
+page.getByRole('button', { name: 'Sign in' });
+page.getByLabel('Email');
+page.getByPlaceholder('Search');
+\end{lstlisting}
+
+\subsection{Action Essentials}
+\begin{lstlisting}
+await page.getByLabel('Email').fill('user@mail.com');
+await page.getByRole('button', { name: 'Submit' }).click();
+\end{lstlisting}
+
+\subsection{Assertion Essentials}
+\begin{lstlisting}
+await expect(page).toHaveURL(/dashboard/);
+await expect(page.getByText('Welcome')).toBeVisible();
+\end{lstlisting}
+
+\subsection{Debugging Essentials}
+\begin{lstlisting}
+npx playwright test --ui
+npx playwright test --debug
+npx playwright show-trace trace.zip
+\end{lstlisting}

@@ -1,0 +1,77 @@
+\section{Session 14: Debugging Basics}
+
+\subsection{Why This Topic Matters}
+Automation engineers are judged by how they troubleshoot failures, not just by writing green tests.
+
+\subsection{Real-World Automation Usage}
+Debugging is used daily for flaky failures, environment mismatches, selector breakages, and timing issues.
+
+\subsection{Concept Explanation}
+Playwright debugging includes UI mode, headed execution, trace viewer, screenshots, logs, and step-wise inspection.
+
+\subsection{Real-Life Analogy}
+Debugging is forensic investigation: collect clues, build timeline, isolate cause, and verify fix.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+// CLI commands
+npx playwright test --debug
+npx playwright test --ui
+npx playwright show-trace trace.zip
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item rerun failing test in debug mode
+    \item inspect trace timeline and DOM snapshot
+    \item identify root cause and patch code
+    \item rerun to confirm deterministic fix
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: random retries without diagnosis.
+After: evidence-driven failure analysis.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item fixing symptoms instead of root cause
+    \item adding hard waits as universal patch
+    \item ignoring reproducibility conditions
+\end{itemize}
+
+\subsection{Automation Connection}
+Debugging skill is critical for CI stability, triage speed, and confidence in framework architecture.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item capture trace for non-trivial failures
+    \item log intent before complex steps
+    \item isolate minimal reproducible test case
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item run one test in debug mode and inspect pause points
+    \item open and read one trace file timeline
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item identify root cause for one flaky click failure
+    \item compare debug output for local and CI-like run
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item create debugging checklist for your project
+    \item fix three intentionally failing tests and document causes
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item describe your debugging workflow for flaky tests
+    \item which Playwright debugging tools do you prioritize and why?
+    \item how do you prove a flaky fix is reliable?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Debugging basics build the mindset required to maintain stable automation at scale.

@@ -1,0 +1,75 @@
+\section{Session 11: Locator Strategy Deep Dive}
+
+\subsection{Why This Topic Matters}
+Basic locator knowledge is not enough for dynamic, component-heavy applications.
+
+\subsection{Real-World Automation Usage}
+Deep strategy is required for repeated components, modal dialogs, nested containers, and lazy-loaded pages.
+
+\subsection{Concept Explanation}
+A locator strategy combines priority order, fallback logic, scoping, and maintainability standards.
+
+\subsection{Real-Life Analogy}
+This is like postal addressing: country, city, street, and house number. Better context, fewer delivery mistakes.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+const settingsCard = page.getByRole('region', { name: 'Settings' });
+const saveButton = settingsCard.getByRole('button', { name: 'Save' });
+await saveButton.click();
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item scope into stable parent container
+    \item search target within this scope
+    \item avoid collisions from duplicate labels elsewhere
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: global selector matches wrong duplicate element.
+After: scoped locator targets exact intended control.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item no scoping in repeated components
+    \item forcing nth index selectors
+    \item mixing locator styles without standards
+\end{itemize}
+
+\subsection{Automation Connection}
+Deep locator governance is essential for reusable page objects and team-wide consistency.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item define locator priority policy
+    \item scope by stable semantic containers
+    \item review selectors during code review explicitly
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item scope one button lookup within a card section
+    \item compare two locator options and choose stable one
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item refactor duplicate locator collisions in a list view
+    \item create locator map for one page object
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item define and apply a 5-rule locator standard for your project
+    \item fix a flaky locator set in a dynamic table scenario
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item what is scoped locator strategy and why does it matter?
+    \item when are index-based locators acceptable?
+    \item how would you enforce locator quality in a team?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Locator depth is not about clever selectors, it is about predictable, maintainable, and context-aware targeting.

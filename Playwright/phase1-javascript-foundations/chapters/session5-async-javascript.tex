@@ -1,0 +1,130 @@
+\section{Session 5: Async JavaScript}
+
+\subsection{Why This Topic Matters}
+Browser automation is mostly async. A click, navigation, network call, or assertion does not finish instantly. If we do not understand async flow, tests become flaky and hard to debug.
+
+\subsection{Real-World Automation Usage}
+In Playwright, we constantly do async operations:
+\begin{itemize}
+        \item wait for page to load
+        \item fetch API data and validate response
+        \item chain actions where order matters
+\end{itemize}
+If async control is weak, tests fail randomly and waste debugging time.
+
+\subsection{Concept Explanation}
+JavaScript runs single-threaded event loop logic. Long-running tasks are delegated and completed later.
+\begin{itemize}
+        \item Callback: older way, nested quickly
+        \item Promise: cleaner representation of future result
+        \item async/await: most readable style for test code
+\end{itemize}
+
+\subsection{Real-Life Analogy}
+Think of ordering food in a cafe.
+\begin{itemize}
+        \item You place order now.
+        \item Kitchen prepares in background.
+        \item You continue doing other work.
+        \item When order is ready, you consume it.
+\end{itemize}
+Promise is the order token. \texttt{await} is waiting at pickup counter only when needed.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+function fetchUser() {
+    return new Promise((resolve) => {
+        setTimeout(() => resolve({ id: 1, name: "Asha" }), 500);
+    });
+}
+
+async function run() {
+    const user = await fetchUser();
+    console.log(user.name);
+}
+
+run();
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+        \item \texttt{fetchUser()} returns a Promise.
+        \item Promise resolves after 500ms with user object.
+        \item \texttt{await fetchUser()} pauses only inside \texttt{run()}.
+        \item Once resolved, result is assigned to \texttt{user}.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (promise chaining):
+\begin{lstlisting}
+fetchUser()
+    .then((user) => getOrders(user.id))
+    .then((orders) => console.log(orders))
+    .catch((error) => console.error(error));
+\end{lstlisting}
+
+After (async/await):
+\begin{lstlisting}
+try {
+    const user = await fetchUser();
+    const orders = await getOrders(user.id);
+    console.log(orders);
+} catch (error) {
+    console.error(error);
+}
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+        \item Forgetting \texttt{await} and asserting too early.
+        \item Assuming \texttt{await} means fixed delay. It waits for Promise resolution, not arbitrary time.
+        \item Mixing \texttt{.then()} and \texttt{await} everywhere without a clear style.
+        \item Skipping \texttt{try/catch} in async workflows.
+\end{itemize}
+
+\subsection{Automation Connection}
+Playwright APIs are promise-based. Typical patterns:
+\begin{lstlisting}
+await page.goto("https://example.com");
+await page.getByRole("button", { name: "Login" }).click();
+await expect(page).toHaveURL(/dashboard/);
+\end{lstlisting}
+Without \texttt{await}, actions may overlap and produce flaky failures.
+
+\subsection{Best Practices}
+\begin{itemize}
+        \item Prefer \texttt{async/await} for readable test flow.
+        \item Use \texttt{try/catch} where recovery or custom logging is needed.
+        \item Keep async functions small and single-purpose.
+        \item Avoid hard waits; use state-based waits and assertions.
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+        \item Write an async function that returns product details after 1 second.
+        \item What happens if we call async function without \texttt{await}?
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+        \item Convert a \texttt{.then()} chain into \texttt{async/await}.
+        \item Add error handling for a failing Promise and return fallback value.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+        \item Call three APIs sequentially where second depends on first and third depends on second.
+        \item In Playwright, log in and validate dashboard title without using fixed timeout.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+        \item Difference between callback, Promise, and async/await?
+        \item Why can missing \texttt{await} create flaky tests?
+        \item When would you use \texttt{Promise.all()} in automation?
+        \item How do you handle async errors in production test suites?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Async JavaScript is core to stable automation. Promise-based thinking plus disciplined \texttt{async/await} usage makes test behavior predictable, readable, and debuggable.

@@ -1,0 +1,56 @@
+\section{Cheat Sheet}
+
+\subsection{Variables}
+\begin{itemize}
+		\item \texttt{const}: no reassignment
+		\item \texttt{let}: reassignment allowed
+		\item Prefer \texttt{const} by default
+\end{itemize}
+
+\subsection{Functions}
+\begin{lstlisting}
+function add(a, b) { return a + b; }
+const add2 = (a, b) => a + b;
+\end{lstlisting}
+
+\subsection{Control Flow}
+\begin{lstlisting}
+if (condition) {
+	// true path
+} else {
+	// false path
+}
+\end{lstlisting}
+
+\subsection{Arrays and Objects}
+\begin{lstlisting}
+const names = ["A", "B"];
+const user = { id: 1, name: "A" };
+\end{lstlisting}
+
+\subsection{Loops}
+\begin{lstlisting}
+for (const name of names) {
+	console.log(name);
+}
+\end{lstlisting}
+
+\subsection{Async Essentials}
+\begin{lstlisting}
+async function load() {
+	try {
+		const data = await fetchData();
+		return data;
+	} catch (error) {
+		console.error(error);
+	}
+}
+\end{lstlisting}
+
+\subsection{Confusion Traps}
+\begin{itemize}
+		\item \texttt{==} vs \texttt{===}
+		\item \texttt{const} reassignment attempt
+		\item off-by-one loop boundaries
+		\item missing \texttt{await} in async flow
+\end{itemize}

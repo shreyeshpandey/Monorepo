@@ -1,0 +1,34 @@
+.user-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.user-card-header h3 {
+    margin: 0 0 4px 0;
+    color: #333;
+}
+
+.user-card-header .email {
+    color: #666;
+    font-size: 14px;
+}
+
+.user-card-body {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+.address-block {
+    margin-bottom: 12px;
+    color: #555;
+}
+
+.stats-block {
+    font-size: 18px;
+    color: #2563eb;
+}

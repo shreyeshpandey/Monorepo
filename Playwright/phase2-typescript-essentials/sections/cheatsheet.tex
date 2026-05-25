@@ -1,0 +1,44 @@
+\section{Cheat Sheet}
+
+\subsection{TypeScript Basics}
+\begin{lstlisting}
+let retries: number = 0;
+const env: string = "qa";
+const isStable: boolean = true;
+\end{lstlisting}
+
+\subsection{Interface}
+\begin{lstlisting}
+interface TestUser {
+  id: number;
+  name: string;
+  role: string;
+}
+\end{lstlisting}
+
+\subsection{Enum}
+\begin{lstlisting}
+enum Environment {
+  Dev = "dev",
+  Qa = "qa",
+  Prod = "prod"
+}
+\end{lstlisting}
+
+\subsection{Generic}
+\begin{lstlisting}
+function wrapResult<T>(data: T): { data: T; ok: boolean } {
+  return { data, ok: true };
+}
+\end{lstlisting}
+
+\subsection{Class}
+\begin{lstlisting}
+class AuthService {
+  private token: string = "";
+
+  setToken(value: string) {
+    this.token = value;
+  }
+}
+\end{lstlisting}

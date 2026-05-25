@@ -1,0 +1,76 @@
+\section{Session 10: Locators and DevTools}
+
+\subsection{Why This Topic Matters}
+Most automation failures start with poor selectors. Locator quality decides test stability.
+
+\subsection{Real-World Automation Usage}
+In production suites, robust locators reduce maintenance and flaky failures after UI changes.
+
+\subsection{Concept Explanation}
+Locator is a way to identify UI elements. Playwright encourages accessible, user-facing locators.
+
+\subsection{Real-Life Analogy}
+Locator is like finding a person in a crowd with a clear ID badge instead of guessing by shirt color.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+const loginButton = page.getByRole('button', { name: 'Sign in' });
+const emailField = page.getByLabel('Email');
+await emailField.fill('user@mail.com');
+await loginButton.click();
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item identify interactive element using role and name
+    \item locate form fields by associated labels
+    \item perform deterministic actions using these locators
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: brittle CSS chains and nth-child selectors.
+After: semantic locators reflecting user behavior.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item using overly generic text selectors
+    \item depending on dynamic class names
+    \item copying deep CSS from DevTools without stability thought
+\end{itemize}
+
+\subsection{Automation Connection}
+Locator strategy directly affects retries, failure triage, and long-term maintenance cost.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item prefer \texttt{getByRole} and \texttt{getByLabel}
+    \item use test IDs when accessibility metadata is weak
+    \item keep locator definitions close to domain intent
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item locate and click one button by role
+    \item fill one field by label
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item replace two CSS selectors with role/label locators
+    \item inspect one element in DevTools and justify locator choice
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item design stable locator set for a login form and navbar
+    \item identify three flaky selectors and rewrite safely
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item why are semantic locators preferred over deep CSS?
+    \item when should \texttt{data-testid} be introduced?
+    \item how do locator choices impact flaky tests?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Strong locator strategy is the single biggest quality multiplier in Playwright automation.

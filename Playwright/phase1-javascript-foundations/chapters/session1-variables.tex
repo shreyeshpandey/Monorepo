@@ -1,0 +1,116 @@
+\section{Session 1: Variables, Data Types, and Operators}
+
+\subsection{Why This Topic Matters}
+Variables are the foundation of every automation script. If students do not understand how values are stored and compared, their test logic breaks at runtime.
+
+\subsection{Real-World Automation Usage}
+In Playwright projects, we use variables for:
+\begin{itemize}
+    \item test data (email, password, expected title)
+    \item locator strings and URLs
+    \item runtime values from APIs and UI
+\end{itemize}
+
+\subsection{Concept Explanation}
+\begin{itemize}
+    \item \texttt{let}: value can change
+    \item \texttt{const}: reference cannot be reassigned
+    \item \texttt{var}: function-scoped, avoid in modern code
+\end{itemize}
+Core primitive data types: string, number, boolean, null, undefined.
+
+\subsection{Real-Life Analogy}
+Variable is a labeled storage box. Label is the variable name, content is the value. Changing a \texttt{let} value means replacing item in that box.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+const baseUrl = "https://app.example.com";
+let retries = 0;
+let isLoggedIn = false;
+
+const username = "tester01";
+const expectedStatus = 200;
+
+retries = retries + 1;
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item \texttt{baseUrl} is constant and should not be reassigned.
+    \item \texttt{retries} starts at 0 and increases as attempts happen.
+    \item \texttt{isLoggedIn} tracks state in boolean form.
+    \item Runtime updates are applied only to mutable values.
+\end{enumerate}
+
+\subsection{Before vs After}
+Before (error-prone):
+\begin{lstlisting}
+var status = "200";
+if (status == 200) {
+  console.log("pass");
+}
+\end{lstlisting}
+
+After (clear and strict):
+\begin{lstlisting}
+const status = 200;
+if (status === 200) {
+  console.log("pass");
+}
+\end{lstlisting}
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item Using \texttt{==} instead of \texttt{===} in assertions.
+    \item Reassigning \texttt{const} by mistake.
+    \item Treating numbers and numeric strings as same type.
+    \item Using \texttt{var} and getting scope surprises.
+\end{itemize}
+
+\subsection{Automation Connection}
+\begin{lstlisting}
+const expectedTitle = "Dashboard";
+const loginEndpoint = "/api/login";
+let responseTime = 0;
+
+// Later in test flow
+responseTime = 820;
+\end{lstlisting}
+Stable variable design improves readability and reduces flaky logic.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item Default to \texttt{const}, use \texttt{let} when mutation is necessary.
+    \item Use meaningful names (\texttt{expectedStatus}, not \texttt{x}).
+    \item Use strict equality for validation checks.
+    \item Keep test data grouped and clearly typed.
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item Declare variables for student name, batch number, and course fee.
+    \item Show one example each for \texttt{let} and \texttt{const}.
+\end{enumerate}
+
+\textbf{Intermediate}
+\begin{enumerate}
+    \item Compare \texttt{==} and \texttt{===} with two examples.
+    \item Write script to track retry attempts with variable updates.
+\end{enumerate}
+
+\textbf{Challenge}
+\begin{enumerate}
+    \item Build a small config object and print values safely.
+    \item Detect and fix three type mismatch bugs in a login validation snippet.
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item Why should automation engineers prefer \texttt{const} by default?
+    \item What is the practical risk of using \texttt{==} in test validation?
+    \item Explain variable scope with one real automation example.
+\end{enumerate}
+
+\subsection{Quick Recap}
+Strong variable fundamentals make test scripts predictable, maintainable, and easier to debug under execution pressure.

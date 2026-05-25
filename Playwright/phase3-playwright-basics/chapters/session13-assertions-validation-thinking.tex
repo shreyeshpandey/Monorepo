@@ -1,0 +1,75 @@
+\section{Session 13: Assertions and Validation Thinking}
+
+\subsection{Why This Topic Matters}
+Without meaningful assertions, tests only perform actions and prove nothing.
+
+\subsection{Real-World Automation Usage}
+Assertions validate business outcomes: correct page, visible confirmation, expected API impact, and role-specific UI behavior.
+
+\subsection{Concept Explanation}
+Assertions check expected vs actual state using explicit validation APIs.
+
+\subsection{Real-Life Analogy}
+Actions are writing an exam; assertions are checking results. Without checking, effort has no measurable proof.
+
+\subsection{Syntax and Examples}
+\begin{lstlisting}
+await expect(page).toHaveURL(/dashboard/);
+await expect(page.getByText('Welcome')).toBeVisible();
+await expect(page.getByRole('button', { name: 'Logout' })).toBeEnabled();
+\end{lstlisting}
+
+\subsection{Step-by-Step Code Breakdown}
+\begin{enumerate}
+    \item validate navigation success
+    \item validate key business message visibility
+    \item validate expected control readiness
+\end{enumerate}
+
+\subsection{Before vs After}
+Before: execute click and move on.
+After: execute click, then assert expected state transition.
+
+\subsection{Common Mistakes and Confusion Traps}
+\begin{itemize}
+    \item asserting weak signals (element exists somewhere)
+    \item too many redundant assertions in same step
+    \item missing negative-path validations
+\end{itemize}
+
+\subsection{Automation Connection}
+Assertion quality determines defect detection power and trust in regression runs.
+
+\subsection{Best Practices}
+\begin{itemize}
+    \item assert business meaning, not just technical artifacts
+    \item keep assertions close to the action being validated
+    \item use clear failure messages and logical grouping
+\end{itemize}
+
+\subsection{Practice Questions}
+\textbf{Basic}
+\begin{enumerate}
+    \item assert page title and URL after navigation
+    \item assert successful toast message visibility
+\end{enumerate}
+\textbf{Intermediate}
+\begin{enumerate}
+    \item add assertion set for login happy path
+    \item write one negative assertion for invalid credentials
+\end{enumerate}
+\textbf{Challenge}
+\begin{enumerate}
+    \item design assertion matrix for dashboard widgets
+    \item refactor weak assertions into business-level assertions
+\end{enumerate}
+
+\subsection{Interview Questions}
+\begin{enumerate}
+    \item what makes an assertion strong vs weak?
+    \item how do assertions reduce production risk?
+    \item why do over-asserted tests become fragile?
+\end{enumerate}
+
+\subsection{Quick Recap}
+Good assertions convert automation steps into meaningful quality signals.

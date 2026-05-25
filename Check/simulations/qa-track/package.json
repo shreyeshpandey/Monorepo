@@ -1,0 +1,21 @@
+{
+    "name": "qa-track-simulation",
+    "version": "1.0.0",
+    "description": "QA Simulation Repository — Phase 1. Contains intentional bugs, failing tests, and missing coverage.",
+    "scripts": {
+        "dev": "concurrently \"npm run api\" \"npm run ui\"",
+        "api": "node api/server.js",
+        "ui": "npx vite --port 5173",
+        "test": "npx playwright test",
+        "test:ui": "npx playwright test --ui"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "cors": "^2.8.5"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.42.0",
+        "concurrently": "^8.2.2",
+        "vite": "^5.1.0"
+    }
+}
